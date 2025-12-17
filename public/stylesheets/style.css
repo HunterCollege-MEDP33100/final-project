@@ -1,8 +1,538 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+:root {
+  --background-color: gray;
 }
 
-a {
-  color: #00B7FF;
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  padding: 50px;
+  background-color: #D0F0FF;
+  display: flex;
+  max-width: 1900px;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+}
+
+input {
+  font-family: 'Poppins', sans-serif;
+}
+
+/*Header Selector*/
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 100%;
+  order: 1;
+}
+
+#title {
+  font-size: 3em;
+}
+
+/*Search Area Selectors*/
+
+#search_area {
+  flex-direction: row;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  flex: 1 1 100%;
+  position: relative;
+  order: 2;
+}
+
+#search {
+  width: 500px;
+  padding-right: 60px;
+  height: 40px;
+  padding: 5px 10px;
+  border: 1px solid #000;
+  border-radius: 20px;
+  margin-left: 100px;
+}
+
+#enter {
+  width: 100px;
+  height: 40px;
+  border: 1px solid #000;
+  border-radius: 20px;
+  transition: 0.5s ease-in;
+  position: relative;
+  right: 100px;
+}
+
+#enter:hover {
+  background-color: gray;
+  cursor: pointer;
+}
+
+
+/*Nav Bar Selectors*/
+nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex: 1 1 100%;
+  order: 2;
+  gap: 10px;
+}
+
+#all {
+  background-color: #5BC0BE;
+  color: white;
+  width: auto;
+  height: 30px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  gap: 5px;
+  transition: 0.3s ease-in;
+}
+
+#recent {
+  background-color: #5BC0BE;
+  color: white;
+  width: auto;
+  height: 30px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  gap: 5px;
+  transition: 0.3s ease-in;
+}
+
+#oldest {
+  background-color: #5BC0BE;
+  color: white;
+  width: auto;
+  height: 30px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  gap: 5px;
+  transition: 0.3s ease-in;
+}
+
+#highest_rated {
+  background-color: #5BC0BE;
+  color: white;
+  width: auto;
+  height: 30px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  gap: 5px;
+  transition: 0.3s ease-in;
+}
+
+#lowest_rated {
+  background-color: #5BC0BE;
+  color: white;
+  width: auto;
+  height: 30px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  gap: 5px;
+  transition: 0.3s ease-in;
+}
+
+#recent:hover {
+  background-color: #3AAFA9;
+  cursor: pointer;
+}
+
+#oldest:hover {
+  background-color: #3AAFA9;
+  cursor: pointer;
+}
+
+#highest_rated:hover {
+  background-color: #3AAFA9;
+  cursor: pointer;
+}
+
+#lowest_rated:hover {
+  background-color: #3AAFA9;
+  cursor: pointer;
+}
+
+#all:hover {
+  background-color: #3AAFA9;
+  cursor: pointer;
+}
+
+
+/*Main Selectors*/
+
+#img_area_results {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  position: relative;
+  top: 0px;
+  order: 3;
+}
+
+span,
+h2 {
+  display: flex;
+  flex-direction: row;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  list-style-type: disc;
+  border-radius: 8px;
+  width: 500px;
+  height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: white;
+  border: solid 2px black;
+  padding: 0;
+  position: relative;
+  top: -48px;
+  box-shadow: 5px 5px 5px black;
+}
+
+.label {
+  color: #666;
+}
+
+.track_item {
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  transition: 0.2s ease-in;
+  border-radius: 8px;
+}
+
+.album_cover {
+  flex-shrink: 0;
+}
+
+.track_item:hover {
+  background-color: darkgray;
+  cursor: pointer;
+}
+
+.album_artwork {
+  height: 70px;
+  width: 70px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.artist_name {
+  font-size: 13px;
+}
+
+.album_title {
+  font-size: 13px;
+}
+
+.album_release {
+  font-size: 13px;
+}
+
+
+/*pop up window selectors*/
+
+#popup {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.popup-content {
+  margin: 10% auto;
+  padding: 30px;
+  width: 400px;
+  border-radius: 8px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+#greeting {
+  text-align: center;
+  justify-content: center;
+}
+
+#closePopUp {
+  font-size: 15px;
+  width: 100px;
+  height: 30px;
+  padding: 2px 5px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.5s ease-in-out;
+}
+
+#closePopUp:hover {
+  background-color: #999;
+  cursor: pointer;
+}
+
+
+
+#review_popup {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+#review_popup_content {
+  margin: 10% auto;
+  padding: 20px;
+  width: 500px;
+  border-radius: 8px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid black;
+  border-radius: 10px;
+}
+
+#post {
+  font-size: 15px;
+  width: 100px;
+  height: 30px;
+  padding: 2px 5px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.5s ease-in-out;
+}
+
+#UserScore {
+  margin-left: 10px;
+}
+
+
+
+
+
+/*Main Review Area Selectors*/
+main {
+  margin: 0 auto;
+  flex: 1 1 100%;
+  order: 4;
+}
+
+.list {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  max-width: 1600px;
+}
+
+#albumtitle {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+#artist {
+  margin-top: -5px;
+  margin-bottom: 5px;
+}
+
+#score {
+  font-weight: bold;
+}
+
+
+#review_artist_title {
+  display: flex;
+  flex-direction: column
+}
+
+#review_albumCover {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 10px;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
+#review_albumCover img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 30px;
+}
+
+
+#review_text_score {
+  display: flex;
+  flex-direction: row;
+  margin-top: 5px;
+}
+
+.review_content {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid black;
+  box-shadow: 5px 5px 5px black;
+  width: 400px;
+  height: 400px;
+  padding: 20px;
+  margin-top: 20px;
+  margin-right: 20px;
+  position: relative;
+}
+
+
+#review_button {
+  position: absolute;
+  display: flex;
+  margin-right: 5px;
+  bottom: 0;
+  right: 0;
+  margin-right: 20px;
+  margin-bottom: 10px;
+}
+
+.likeButton {
+  width: 20px;
+  height: 20px;
+}
+
+.likeButton:hover {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .review_content {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .review_content {
+    height: auto;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  #title {
+    font-size: 2.2em;
+    text-align: center;
+  }
+
+  #search_area {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #search {
+    width: 80%;
+    margin-left: 0;
+  }
+
+  #enter {
+    width: 80%;
+    right: 0;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  nav button,
+  #recent,
+  #oldest,
+  #highest_rated {
+    width: 120px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  header {
+    padding: 5px;
+  }
+
+  #title {
+    font-size: 2.3rem
+  }
+
+  #search_area {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  #search {
+    width: 100%;
+    margin: 0;
+  }
+
+  #enter {
+    width: 100%;
+    margin-top: 10px;
+    right: 0;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  nav button,
+  #recent,
+  #oldest,
+  #highest_rated {
+    width: 100%;
+    height: 40px;
+    font-size: 1rem;
+  }
 }

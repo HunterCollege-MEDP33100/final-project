@@ -1,2 +1,70 @@
-<h1>{{title}}</h1>
-<p>Welcome to {{title}}</p>
+<header>
+    <h1 id="title">TrackLogged</h1>
+</header>
+
+<div id="search_area">
+    <input id="search" type="text" placeholder="Search for Album...">
+    <button id="enter">Enter</button>
+</div>
+
+<nav>
+    <button id="all">All Posts</button>
+    <button id="recent">Recent Posts</button>
+    <button id="oldest">Oldest Posts</button>
+    <button id="highest_rated">Most Thumbs Up</button>
+    <button id="lowest_rated">Least Thumbs Up</button>
+</nav>
+
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <h2 id="greeting">Welcome!</h2>
+        <p id="description">TrackLogged is a website that lets you review some of your favorite records and allows you
+            to see what others have written down as well</p>
+        <button id="closePopUp">Get Started</button>
+    </div>
+</div>
+
+<div id="review_popup">
+    <div id="review_popup_content">
+        <div id="album_details">
+        </div>
+        <span>Score: <textarea name="UserScore" id="UserScore" rows="1" cols="1"></textarea> /10</span>
+        <label for="userText"></label><br>
+        <span>Review: <textarea id="userText" name="userText" rows="6" cols="50" required></textarea></span></textarea>
+        <br>
+        <br>
+        <button id="post" type="submit">Post</button>
+    </div>
+</div>
+
+<div id="img_area_results">
+
+
+</div>
+
+<main>
+    <div class="list">
+        {{#each list}}
+        <div class="review_content" data-timestamp="{{this.createdAt}}">
+            <div id="review_albumCover">
+                <img src="{{this.albumCover}}" alt="">
+            </div>
+            <div id="review_artist_title">
+                <span id="albumtitle">{{this.title}}</span>
+                <span id="artist">{{this.artist}}</span>
+            </div>
+            <div id="review_score">
+                <span id="score">Score: {{this.score}}</span>
+            </div>
+            <div id="review_text_score">
+                {{this.review}}
+            </div>
+            <div id="review_button">
+                <img class="likeButton" src="/images/thumbs-up.png" data-id="{{this._id}}"
+                    data-likes="{{this.numberOfLikes}}" alt="thumbs up image button">
+                <span class="likeCount">{{this.numberOfLikes}}</span>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</main>
