@@ -1,8 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Lekton:ital,wght@0,400;0,700;1,400&display=swap');
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgb(255, 255, 255);
+
+  font-family: "Lekton", monospace;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 1em;
 }
 
-a {
-  color: #00B7FF;
+h2 {
+  text-align: center;
+}
+
+.layout {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+}
+
+#leftside {
+  display: flex;
+  flex-wrap: nowrap;
+
+  flex: 1 1 40%;
+  width: 45em;
+}
+
+#container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  overflow: scroll;
+  flex: 1 1 55%;
+}
+
+.divider {
+  width: 100vw;
+  height: 20vh;
+  background: rgba(255, 0, 0, 0);
+}
+
+#form {
+  color: rgb(255, 255, 255);
+  flex: 0 0 55%;
+
+  background: rgb(13, 13, 168);
+
+  z-index: 10;
+
+  overflow-y: scroll;
+}
+
+#desc {
+  padding: 0 1em;
+}
+
+#submit {
+  flex: 0 0 45%;
+  z-index: 10;
+
+  overflow-y: scroll;
+
+  background: white;
+  border: 2px solid black;
+}
+
+#success {
+  display: none;
+}
+
+#messageBox {
+  width: 100%;
+  height: 65%;
+  background: rgb(203, 208, 216);
+  color: black;
+  padding: 0;
+
+  overflow: auto;
+
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#direction {
+  color: rgb(13, 13, 168);
+
+  margin: 2em;
+}
+
+#add-button {
+  width: 100%;
+  height: 3em;
+
+  margin: 2em 0;
+}
+
+button {
+  background: white;
+}
+
+button:hover {
+  background: yellow;
+  color: blue;
+}
+
+button.delete:hover {
+  background: rgb(34, 189, 255);
+  color: white;
+}
+
+.delete {
+  z-index: 10;
+  text-align: right;
+
+  max-height: 2em;
+}
+
+.card {
+  border: 1px solid black;
+  padding: .6em;
+
+  flex: 1 1 100%;
+  background: white;
+
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.content {
+  flex: 1 1 100%;
+}
+
+#sortBox {
+  padding: 0 1em;
+}
+
+.submitCry {
+  flex: 0 0 100%;
+}
+
+.area {
+  flex: 1 1 100%;
+  font: 1em;
+  padding: 0em 1em;
+}
+
+input {
+  float: right;
+}
+
+#reason {
+  width: 100%;
+  height: 5em;
+  resize: none;
+}
+
+img {
+  width: 2em;
+  height: 2em;
+}
+
+.eye {
+  width: 10em;
+  height: 10em;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.closed {
+  background: url(/public/images/closed_eye.png) center/cover;
+}
+
+.closed:hover {
+  background: url(/public/images/open_eye.png) center/cover;
+}
+
+.open {
+  background: url(/public/images/open_eye.png) center/cover;
+}
+
+.highlight {
+  background: url(/public/images/highlight_eye.png) center/cover;
+}
+
+/* animation tears */
+
+.tearAnim {
+  position: relative;
+  background: #76aace;
+
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  margin-top: 20px;
+
+  z-index: -50;
+
+  animation: tearfall 1s infinite ease-in
+}
+
+.size1 {
+  width: 1em;
+  height: 1em;
+}
+
+.size2 {
+  width: 2em;
+  height: 2em;
+}
+
+.size3 {
+  width: 3em;
+  height: 3em;
+}
+
+.size4 {
+  width: 4em;
+  height: 4em;
+}
+
+.size5 {
+  width: 5.5em;
+  height: 5.5em;
+}
+
+@keyframes tearfall {
+  0% {
+    top: 0;
+    opacity: 100;
+  }
+
+  100% {
+    top: 30em;
+    opacity: 0;
+  }
+}
+
+/* rating system */
+.rate {
+  height: 2em;
+}
+
+.rate:not(:checked)>input {
+  position: absolute;
+  top: -9999px;
+}
+
+.rate:not(:checked)>label {
+  float: right;
+  width: 1.2em;
+  height: 1.2em;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 2em;
+  background: url(/public/images/unchecked.png) center/cover;
+}
+
+.rate:not(:checked)>label:before {
+  background: url(/public/images/unchecked.png) center/cover;
+}
+
+.rate>input:checked~label {
+  background: url(/public/images/checked.png) center/cover;
+}
+
+.rate:not(:checked)>label:hover,
+.rate:not(:checked)>label:hover~label {
+  background: url(/public/images/checked.png) center/cover;
+}
+
+.rate>input:checked+label:hover,
+.rate>input:checked+label:hover~label,
+.rate>input:checked~label:hover,
+.rate>input:checked~label:hover~label,
+.rate>label:hover~input:checked~label {
+  background: url(/public/images/checked.png) center/cover;
+}
+
+/* waves bg */
+::selection {
+  background-color: rgb(255, 255, 255);
+  color: white;
+}
+
+.parallax>use {
+  animation: move-forever 12s linear infinite;
+
+  &:nth-child(1) {
+    animation-delay: -2s;
+  }
+
+  &:nth-child(2) {
+    animation-delay: -2s;
+    animation-duration: 7s
+  }
+
+  &:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 5s
+  }
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate(-90px, 0%)
+  }
+
+  100% {
+    transform: translate(85px, 0%)
+  }
+}
+
+.editorial {
+  display: block;
+  width: 100vw;
+  height: 12em;
+  max-height: 100vh;
+  margin: 0;
+
+  position: absolute;
+  bottom: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+/*prevent many large-by-comparison ripples by shrinking the height*/
+@media (max-width:50em) {
+  .content h1 {
+    font-size: 12vmax
+  }
+
+  .editorial {
+    height: 17vw;
+  }
+}
+
+/* mobile */
+@media screen and (max-width: 700px) {
+  .layout {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #leftside {
+    display: flex;
+    flex-wrap: wrap;
+
+    flex: 0 0 100%;
+  }
+
+  #container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    overflow: scroll;
+    flex: 0 0 100%;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  #form {
+    color: rgb(255, 255, 255);
+    flex: 0 0 100%;
+    order: 2;
+
+    background: rgb(13, 13, 168);
+
+    overflow-y: scroll;
+  }
+
+  #submit {
+    flex: 0 0 100%;
+    order: 1;
+
+    overflow-y: scroll;
+
+    background: white;
+    border: 2px solid black;
+  }
+
+  .editorial {
+    display: none;
+  }
 }
