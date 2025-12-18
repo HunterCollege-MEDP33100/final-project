@@ -2,28 +2,61 @@
 
 ## Live Demo
 
-- Include a link to the live version of the project hosted on Render.
+-https://final-project-1-pfs6.onrender.com 
 
 ## Project Overview
 
-- Briefly describe the project and its purpose.
-
+- My project is a live, interactive website where users are prompted with reflective questions and invited to write anonymous letters to their future selves. Each letter is stored and displayed in a public archive that other users can browse and filter by emotional category. 
 ## Endpoints
 
-- List all the endpoints of the API in this project with a brief description of what each endpoint does.
+The project includes the following API endpoints:
 
+GET /entries
+Returns all letter entries from the database.
+Supports optional filtering by tag using query parameters.
+
+GET /entries?tag=:tag
+Returns only entries that match a specific emotional tag (e.g. hopeful, reflective).
+
+GET /entries/:id
+Returns a single letter entry by its unique ID.
+Used when opening a letter in the modal view.
+
+POST /entries
+Creates a new letter entry.
+Accepts a JSON body containing the message, prompt, tag, and timeframe.
 ## Technologies Used
 
 - List the technologies and tools used in the project:
-    - **Languages**: HTML, CSS, JavaScript
-    - **Libraries**: (e.g., GSAP for animations)
-    - **Other**: Figma for design, Adobe Illustrator for illustrations, OpenAI for A.I. generated assets, etc.
+    Languages
+
+HTML
+
+CSS
+
+JavaScript
+
+Frameworks & Libraries
+
+Node.js
+
+Express.js
+
+Mongoose (MongoDB ODM)
+
+Database
+
+MongoDB Atlas
+
+Templating
+
+Handlebars (HBS)
 
 ## Credits
 
-- List any third-party assets used in the project (e.g., sound effects, images, fonts) and provide proper attribution.
-- Acknowledge any resources, tutorials, or references you used to help complete the project.
-
+- google fonts 
 ## Future Enhancements
 
-- List any features you would’ve liked to add if given more time
+- more animations for the envelopes 
+- an option to change the theme of the site (in terms of color schemes)
+- finding different fonts to use 
